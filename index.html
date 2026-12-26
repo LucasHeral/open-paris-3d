@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Open Paris 3D — Paris en 3D dans le navigateur</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0e10;color:#fff;font:14px Overpass,system-ui,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.box{position:fixed;background:#14161acc;border-radius:10px;padding:10px 12px}
+#bar{top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap}
+#help{bottom:12px;left:12px;opacity:.85;line-height:1.5}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0d0e10}
+[hidden]{display:none!important}
+select{font:inherit;padding:4px}
+#credits{position:fixed;right:8px;bottom:6px;font-size:11px;opacity:.8;text-align:right;max-width:60vw}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="load"><h1>Open Paris 3D</h1><p>Chargement</p></div>
+<div id="bar" class="box" hidden>
+<select id="place" aria-label="Aller à"></select>
+<select id="time" aria-label="Heure"><option value="matin">Matin</option><option value="midi" selected>Midi</option><option value="soir">Soir</option><option value="nuit">Nuit</option></select>
+</div>
+<div id="help" class="box" hidden>Glisser : regarder<br>ZQSD ou flèches : avancer (Maj : vite)<br>Espace / C : monter, descendre</div>
+<div id="credits">© contributeurs OpenStreetMap (ODbL) via Overture Maps · Ville de Paris (ODbL) · IGN (Licence Ouverte 2.0)</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
